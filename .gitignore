@@ -1,4 +1,5 @@
 config.php
-vendor/
+vendor/*
+!vendor/.htaccess
 uploads/covers/*
 !uploads/covers/.htaccess

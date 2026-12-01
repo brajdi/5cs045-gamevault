@@ -1,0 +1,14 @@
+# Hide the private config file and Git data from the browser.
+<FilesMatch "^(config\.php|config\.example\.php|composer\.(json|lock))$">
+    Require all denied
+</FilesMatch>
+RedirectMatch 404 /\.git
+Options -Indexes
+
+# Static files (CSS, JS, robots.txt) do not go through PHP, so Apache adds the security headers for them.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|txt)$">
+        Header set X-Content-Type-Options "nosniff"
+        Header set Content-Security-Policy "default-src 'none'; frame-ancestors 'none'"
+    </FilesMatch>
+</IfModule>
