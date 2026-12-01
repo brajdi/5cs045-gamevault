@@ -1,10 +1,7 @@
 -- GameVault - database for the 5CS045 coursework.
--- On mi-linux: open phpMyAdmin, select YOUR database (db + student number), then paste this
--- script into the "SQL" tab. Do not run the CREATE DATABASE lines there.
+
 -- Author: Brajdi Lik-kola
 
--- Local XAMPP only (on mi-linux your database already exists):
--- CREATE DATABASE IF NOT EXISTS gamevault CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 -- USE gamevault;
 
 DROP TABLE IF EXISTS videogames;
