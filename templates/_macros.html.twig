@@ -1,0 +1,23 @@
+{# Small reusable pieces of HTML (Twig macros). #}
+
+{# Rating as a 10-block arcade meter. The number is also written out, and screen readers get a text label. #}
+{% macro rating(value, big = false) %}
+  {% set r = value + 0 %}
+  {% set filled = r|round %}
+  {% set level = r >= 8 ? 'hi' : (r >= 5 ? 'mid' : 'lo') %}
+  <span class="meter meter-{{ level }}{{ big ? ' meter-big' }}" role="img" aria-label="Rating {{ value }} out of 10">
+    {%- for i in 1..10 %}<span class="{{ i <= filled ? 'on' }}"></span>{% endfor -%}
+  </span>
+  <span class="meter-num">{{ value }}</span>
+{% endmacro %}
+
+{# Cover picture, or a pixel placeholder with the first letter when the game has no cover. #}
+{% macro cover(game, extra = '') %}
+  {% if game.cover_image %}
+    <img class="cover {{ extra }}" src="uploads/covers/{{ game.cover_image }}" alt="Cover of {{ game.game_name }}" loading="lazy">
+  {% else %}
+    <div class="cover cover-ph genre-{{ game.genre|lower }} {{ extra }}" aria-hidden="true">
+      <span>{{ game.game_name|first|upper }}</span>
+    </div>
+  {% endif %}
+{% endmacro %}
