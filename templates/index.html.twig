@@ -1,0 +1,86 @@
+{% extends 'base.html.twig' %}
+{% block title %}All games{% endblock %}
+{% import '_macros.html.twig' as ui %}
+{% block content %}
+<h1 class="mb-3">Browse games</h1>
+
+<form method="get" action="index.php" class="card card-body mb-4" role="search">
+  <div class="row g-3">
+    <div class="col-md-6 position-relative">
+      <label for="q" class="form-label">Name or developer</label>
+      <input type="search" class="form-control" id="q" name="q" value="{{ filters.q }}"
+             autocomplete="off" placeholder="Type 2 letters for suggestions"
+             aria-describedby="suggestStatus" aria-controls="suggestions">
+      <div id="suggestions" class="list-group position-absolute w-100 shadow suggest-box" hidden></div>
+      <div id="suggestStatus" class="visually-hidden" aria-live="polite"></div>
+    </div>
+    <div class="col-6 col-md-3">
+      <label for="genre" class="form-label">Genre</label>
+      <select class="form-select" id="genre" name="genre">
+        <option value="">Any genre</option>
+        {% for g in genres %}<option {{ g == filters.genre ? 'selected' }}>{{ g }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-6 col-md-3">
+      <label for="platform" class="form-label">Platform</label>
+      <select class="form-select" id="platform" name="platform">
+        <option value="">Any platform</option>
+        {% for p in platforms %}<option {{ p == filters.platform ? 'selected' }}>{{ p }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+      <label for="year_from" class="form-label">Year from</label>
+      <input type="number" class="form-control" id="year_from" name="year_from" min="1970" max="2100" value="{{ filters.year_from }}">
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+      <label for="year_to" class="form-label">Year to</label>
+      <input type="number" class="form-control" id="year_to" name="year_to" min="1970" max="2100" value="{{ filters.year_to }}">
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+      <label for="max_price" class="form-label">Max price (&euro;)</label>
+      <input type="number" class="form-control" id="max_price" name="max_price" min="0" step="0.01" value="{{ filters.max_price }}">
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+      <label for="min_rating" class="form-label">Min rating</label>
+      <input type="number" class="form-control" id="min_rating" name="min_rating" min="0" max="10" step="0.1" value="{{ filters.min_rating }}">
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+      <label for="sort" class="form-label">Sort by</label>
+      <select class="form-select" id="sort" name="sort">
+        {% for value, label in {newest: 'Newest', oldest: 'Oldest', rating: 'Best rating', price: 'Lowest price', name: 'Name'} %}
+          <option value="{{ value }}" {{ value == filters.sort ? 'selected' }}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2 d-flex flex-wrap align-items-end gap-2">
+      <button type="submit" class="btn btn-primary">Search</button>
+      <a href="index.php" class="btn btn-outline-secondary">Clear</a>
+    </div>
+  </div>
+</form>
+
+<p class="score-line">{{ games|length }} game(s){{ searching ? ' match your search' }}</p>
+
+{% if games %}
+<ul class="game-grid list-unstyled">
+  {% for game in games %}
+  <li>
+    <a class="game-card" href="game.php?id={{ game.game_id }}">
+      {{ ui.cover(game) }}
+      <div class="game-card-body">
+        <h2 class="game-title">{{ game.game_name }}</h2>
+        <p class="game-meta">{{ game.developer }} &middot; {{ game.released_date|date('Y') }}</p>
+        <p class="game-tags"><span class="tag">{{ game.genre }}</span><span class="tag tag-alt">{{ game.platform }}</span></p>
+        <div class="game-foot">
+          <span>{{ ui.rating(game.rating) }}</span>
+          <span class="price">{{ game.price == 0 ? 'FREE' : '€' ~ game.price }}</span>
+        </div>
+      </div>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+  <div class="alert alert-info">No games match your search. Try fewer criteria.</div>
+{% endif %}
+{% endblock %}
