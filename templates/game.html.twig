@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+{% block title %}{{ game.game_name }}{% endblock %}
+{% block description %}{{ game.game_name }} ({{ game.platform }}, {{ game.released_date|date('Y') }}): {{ game.game_description|slice(0, 140) }}{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.php">All games</a></li>
+  <li class="breadcrumb-item active" aria-current="page">{{ game.game_name }}</li></ol></nav>
+
+<div class="card">
+  <div class="card-body">
+    <div class="row g-4">
+      <div class="col-sm-5 col-md-4">{{ ui.cover(game, 'cover-big') }}</div>
+      <div class="col-sm-7 col-md-8">
+        <h1 class="card-title h2">{{ game.game_name }}</h1>
+        <p class="text-muted">{{ game.developer }}</p>
+        <p class="lead">{{ game.game_description }}</p>
+        <dl class="row mb-0">
+          <dt class="col-sm-4">Rating</dt><dd class="col-sm-8">{{ ui.rating(game.rating, true) }} / 10</dd>
+          <dt class="col-sm-4">Genre</dt><dd class="col-sm-8">{{ game.genre }}</dd>
+          <dt class="col-sm-4">Platform</dt><dd class="col-sm-8">{{ game.platform }}</dd>
+          <dt class="col-sm-4">Released</dt><dd class="col-sm-8">{{ game.released_date|date('d F Y') }}</dd>
+          <dt class="col-sm-4">Price</dt><dd class="col-sm-8">{{ game.price == 0 ? 'Free' : '€' ~ game.price }}</dd>
+          {% if game.added_by_name %}<dt class="col-sm-4">Added by</dt><dd class="col-sm-8">{{ game.added_by_name }}</dd>{% endif %}
+        </dl>
+      </div>
+    </div>
+  </div>
+  {% if current_user %}
+  <div class="card-footer d-flex gap-2">
+    <a class="btn btn-primary" href="edit.php?id={{ game.game_id }}">Edit</a>
+    <form action="delete.php" method="post" data-confirm="Delete {{ game.game_name }}? This cannot be undone.">
+      <input type="hidden" name="csrf" value="{{ csrf_token }}">
+      <input type="hidden" name="id" value="{{ game.game_id }}">
+      <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
