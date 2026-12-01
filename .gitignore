@@ -1,0 +1,4 @@
+config.php
+vendor/
+uploads/covers/*
+!uploads/covers/.htaccess
