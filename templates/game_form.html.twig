@@ -63,7 +63,7 @@
     </div>
     {% if game.cover_image is defined and game.cover_image %}
     <div class="col-md-4 d-flex align-items-end gap-3">
-      <img class="cover cover-thumb" src="uploads/covers/{{ game.cover_image }}" alt="Current cover">
+      <img class="cover cover-thumb" src="{{ game.cover_image starts with 'seed-' ? 'assets/covers/' : 'uploads/covers/' }}{{ game.cover_image }}" alt="Current cover">
       <div class="form-check">
         <input class="form-check-input" type="checkbox" id="remove_cover" name="remove_cover" value="1">
         <label class="form-check-label" for="remove_cover">Remove the cover</label>

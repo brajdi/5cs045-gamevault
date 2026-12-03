@@ -53,7 +53,25 @@ INSERT INTO videogames (game_name, game_description, released_date, rating, genr
 ('EA Sports FC 24', 'Football simulation with men''s and women''s clubs.', '2023-09-29', 7.5, 'Sports', 'PS5', 69.99, 'EA Vancouver'),
 ('Tetris Effect: Connected', 'Tetris with music and visual effects, plus online co-op.', '2020-11-10', 9.0, 'Puzzle', 'Xbox', 39.99, 'Resonair'),
 ('Portal 2', 'First-person puzzle game with portals and a co-op campaign.', '2011-04-19', 9.5, 'Puzzle', 'PC', 9.99, 'Valve'),
-('Mario Kart 8 Deluxe', 'Kart racing with 48 tracks and local multiplayer.', '2017-04-28', 9.2, 'Racing', 'Switch', 49.99, 'Nintendo EPD'),
-('Among Us', 'Social deduction game: find the impostor on the spaceship.', '2018-06-15', 8.0, 'Party', 'Mobile', 0.00, 'Innersloth'),
-('Genshin Impact', 'Free-to-play open-world action RPG with gacha characters.', '2020-09-28', 8.1, 'RPG', 'Mobile', 0.00, 'HoYoverse');
+('Among Us', 'Social deduction game: find the impostor on the spaceship.', '2018-06-15', 8.0, 'Party', 'Mobile', 0.00, 'Innersloth');
+
+/* COVERS */
+-- Cover pictures that come with the site
+UPDATE videogames SET cover_image = 'seed-zelda-totk.jpg' WHERE game_name = 'The Legend of Zelda: Tears of the Kingdom';
+UPDATE videogames SET cover_image = 'seed-elden-ring.jpg' WHERE game_name = 'Elden Ring';
+UPDATE videogames SET cover_image = 'seed-baldurs-gate-3.jpg' WHERE game_name = 'Baldur''s Gate 3';
+UPDATE videogames SET cover_image = 'seed-god-of-war-ragnarok.jpg' WHERE game_name = 'God of War Ragnarok';
+UPDATE videogames SET cover_image = 'seed-spider-man-2.jpg' WHERE game_name = 'Marvel''s Spider-Man 2';
+UPDATE videogames SET cover_image = 'seed-forza-horizon-5.jpg' WHERE game_name = 'Forza Horizon 5';
+UPDATE videogames SET cover_image = 'seed-halo-infinite.jpg' WHERE game_name = 'Halo Infinite';
+UPDATE videogames SET cover_image = 'seed-starfield.jpg' WHERE game_name = 'Starfield';
+UPDATE videogames SET cover_image = 'seed-hades.jpg' WHERE game_name = 'Hades';
+UPDATE videogames SET cover_image = 'seed-stardew-valley.jpg' WHERE game_name = 'Stardew Valley';
+UPDATE videogames SET cover_image = 'seed-civilization-6.jpg' WHERE game_name = 'Civilization VI';
+UPDATE videogames SET cover_image = 'seed-resident-evil-4.jpg' WHERE game_name = 'Resident Evil 4';
+UPDATE videogames SET cover_image = 'seed-alan-wake-2.jpg' WHERE game_name = 'Alan Wake 2';
+UPDATE videogames SET cover_image = 'seed-ea-sports-fc-24.jpg' WHERE game_name = 'EA Sports FC 24';
+UPDATE videogames SET cover_image = 'seed-tetris-effect.jpg' WHERE game_name = 'Tetris Effect: Connected';
+UPDATE videogames SET cover_image = 'seed-portal-2.jpg' WHERE game_name = 'Portal 2';
+UPDATE videogames SET cover_image = 'seed-among-us.jpg' WHERE game_name = 'Among Us';
 

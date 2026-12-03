@@ -11,10 +11,10 @@
 {% endmacro %}
 
 {# COVER #}
-{# Cover image, or a coloured letter if there is none #}
+{# Cover image, or a coloured letter if there is none. Covers starting with seed- come with the site #}
 {% macro cover(game, extra = '') %}
   {% if game.cover_image %}
-    <img class="cover {{ extra }}" src="uploads/covers/{{ game.cover_image }}" alt="Cover of {{ game.game_name }}" loading="lazy">
+    <img class="cover {{ extra }}" src="{{ game.cover_image starts with 'seed-' ? 'assets/covers/' : 'uploads/covers/' }}{{ game.cover_image }}" alt="Cover of {{ game.game_name }}" loading="lazy">
   {% else %}
     <div class="cover cover-ph genre-{{ game.genre|lower }} {{ extra }}" aria-hidden="true">
       <span>{{ game.game_name|first|upper }}</span>
