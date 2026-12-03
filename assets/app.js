@@ -1,5 +1,5 @@
-// Live search, username check, trailers, Steam panel and delete confirm
-// The slideshow part is reused from my Bean Boutique school project
+// Live search, username check, trailers, Steam panel, cart and delete confirm
+// The slideshow and cart parts are reused from my Bean Boutique school project
 'use strict';
 
 /* LIVE SEARCH */
@@ -148,6 +148,109 @@ if (steamPanel) {
       steamPanel.hidden = false;
     })
     .catch(() => {});
+}
+
+/* SHOPPING CART */
+// Reused from my Bean Boutique school project, kept in localStorage
+const Cart = {
+  getItems() {
+    try {
+      const items = JSON.parse(localStorage.getItem('gvCart')) || [];
+      // Only keep items that look right, in case the saved cart was changed by hand
+      return items.filter(i => Number.isInteger(i.id) && typeof i.name === 'string'
+        && Number.isFinite(i.price) && i.price >= 0 && Number.isInteger(i.qty) && i.qty > 0);
+    } catch (err) {
+      return [];
+    }
+  },
+  save(items) {
+    localStorage.setItem('gvCart', JSON.stringify(items));
+    this.updateCount();
+  },
+  addItem(id, name, price) {
+    const items = this.getItems();
+    const found = items.find(i => i.id === id);
+    if (found) {
+      found.qty += 1;
+    } else {
+      items.push({ id, name, price, qty: 1 });
+    }
+    this.save(items);
+    this.notifyAdded(name);
+  },
+  removeItem(id) {
+    this.save(this.getItems().filter(i => i.id !== id));
+    this.renderCart();
+  },
+  updateCount() {
+    const count = document.getElementById('cartCount');
+    if (count) count.textContent = this.getItems().reduce((sum, i) => sum + i.qty, 0);
+  },
+  // Builds the cart table with textContent, so game names can't run as code
+  renderCart() {
+    const body = document.getElementById('cartItems');
+    const totalEl = document.getElementById('cartTotal');
+    if (!body) return;
+    const items = this.getItems();
+    let total = 0;
+    body.replaceChildren();
+    if (items.length === 0) {
+      const row = body.insertRow();
+      const cell = row.insertCell();
+      cell.colSpan = 4;
+      cell.className = 'text-muted';
+      cell.textContent = 'Your cart is empty.';
+    }
+    items.forEach(item => {
+      const subtotal = item.price * item.qty;
+      total += subtotal;
+      const row = body.insertRow();
+      row.insertCell().textContent = item.name;
+      row.insertCell().textContent = item.qty;
+      row.insertCell().textContent = '\u20ac' + subtotal.toFixed(2);
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'btn btn-outline-secondary btn-sm';
+      remove.textContent = 'Remove';
+      remove.addEventListener('click', () => this.removeItem(item.id));
+      row.insertCell().append(remove);
+    });
+    if (totalEl) totalEl.textContent = '\u20ac' + total.toFixed(2);
+    const checkoutLink = document.getElementById('checkoutLink');
+    if (checkoutLink) checkoutLink.hidden = items.length === 0;
+  },
+  // Shows the Added to cart popup for a couple of seconds
+  notifyAdded(name) {
+    const popup = document.getElementById('cartPopup');
+    if (!popup) return;
+    document.getElementById('cartPopupMessage').textContent = name + ' was added to your cart.';
+    popup.hidden = false;
+    clearTimeout(this.popupTimer);
+    this.popupTimer = setTimeout(() => this.hidePopup(), 2200);
+  },
+  hidePopup() {
+    const popup = document.getElementById('cartPopup');
+    if (popup) popup.hidden = true;
+  },
+};
+
+Cart.updateCount();
+Cart.renderCart();
+
+// Add to cart buttons, reused from my Bean Boutique school project
+document.querySelectorAll('.btn-add-cart').forEach(button => {
+  button.addEventListener('click', () => {
+    const price = parseFloat(button.dataset.price);
+    Cart.addItem(parseInt(button.dataset.id, 10), button.dataset.name, Number.isFinite(price) ? price : 0);
+  });
+});
+
+// Close the popup with its buttons, by clicking outside it or with Esc, reused from my Bean Boutique school project
+const cartPopup = document.getElementById('cartPopup');
+if (cartPopup) {
+  cartPopup.querySelectorAll('[data-cart-close]').forEach(b => b.addEventListener('click', () => Cart.hidePopup()));
+  cartPopup.addEventListener('click', e => { if (e.target === cartPopup) Cart.hidePopup(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') Cart.hidePopup(); });
 }
 
 /* DELETE CONFIRM */

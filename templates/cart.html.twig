@@ -1,0 +1,23 @@
+{# Shopping cart page, based on the cart page from my Bean Boutique school project #}
+{# Rows are filled in by app.js #}
+{% extends 'base.html.twig' %}
+{% block title %}Your cart{% endblock %}
+{% block content %}
+<h1 class="mb-3">Your cart</h1>
+<div class="card card-body">
+  <div class="table-responsive">
+    <table class="table cart-table align-middle mb-0">
+      <thead>
+        <tr><th scope="col">Game</th><th scope="col">Qty</th><th scope="col">Subtotal</th><th scope="col"><span class="visually-hidden">Remove</span></th></tr>
+      </thead>
+      <tbody id="cartItems">
+        <tr><td colspan="4" class="text-muted">Your cart is empty.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cart-total mt-3 mb-0">Total: <span id="cartTotal">&euro;0.00</span></p>
+</div>
+<div class="d-flex align-items-center gap-3 mt-3">
+  <span class="text-muted">This is a demo shop, nothing is charged.</span>
+</div>
+{% endblock %}

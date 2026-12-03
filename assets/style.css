@@ -146,6 +146,17 @@ dt { color: var(--gv-muted); font-weight: 600; font-size: .85rem; text-transform
   background: rgba(0, 0, 0, .7); color: #fff; font-weight: 700; font-size: 1.2rem; }
 .banner-caption small { color: var(--gv-blue); font-weight: 600; font-size: .85rem; margin-left: .5rem; }
 
+/* CART */
+.cart-count { display: inline-block; min-width: 1.4em; padding: 0 .35em; margin-left: .2rem;
+  background: var(--gv-green-dark); color: #fff; font-size: .75rem; text-align: center; }
+.cart-table { --bs-table-bg: transparent; }
+.cart-total { font-size: 1.2rem; font-weight: 700; }
+.cart-total span { color: var(--gv-green); }
+.cart-popup { position: fixed; inset: 0; z-index: 1100; display: grid; place-items: center; background: rgba(0, 0, 0, .6); }
+.cart-popup[hidden] { display: none; }
+.cart-popup-box { position: relative; width: min(24rem, 92vw); }
+.cart-popup-close { position: absolute; top: .75rem; right: .75rem; }
+
 /* LIVE STEAM PANEL */
 .steam-panel { background: var(--gv-bg-deep); border: 1px solid var(--gv-line); padding: .6rem .85rem; }
 .steam-price { color: var(--gv-green); font-weight: 700; }

@@ -23,6 +23,8 @@
           <dt class="col-sm-4">Price</dt><dd class="col-sm-8">{{ game.price == 0 ? 'Free' : '€' ~ game.price }}</dd>
           {% if game.added_by_name %}<dt class="col-sm-4">Added by</dt><dd class="col-sm-8">{{ game.added_by_name }}</dd>{% endif %}
         </dl>
+        <button type="button" class="btn btn-primary btn-add-cart mt-3" data-id="{{ game.game_id }}"
+                data-name="{{ game.game_name }} ({{ game.platform }})" data-price="{{ game.price }}">Add to cart</button>
         {% if game.steam_appid %}
         {# Live Steam info, filled by app.js #}
         <div id="steamPanel" class="steam-panel mt-3" data-game="{{ game.game_id }}" aria-live="polite" hidden></div>
