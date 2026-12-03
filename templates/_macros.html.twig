@@ -1,6 +1,5 @@
-{# Small reusable pieces of HTML (Twig macros). #}
-
-{# Rating as a 10-block arcade meter. The number is also written out, and screen readers get a text label. #}
+{# Small reusable bits #}
+{# RATING METER #}
 {% macro rating(value, big = false) %}
   {% set r = value + 0 %}
   {% set filled = r|round %}
@@ -11,7 +10,8 @@
   <span class="meter-num">{{ value }}</span>
 {% endmacro %}
 
-{# Cover picture, or a pixel placeholder with the first letter when the game has no cover. #}
+{# COVER #}
+{# Cover image, or a coloured letter if there is none #}
 {% macro cover(game, extra = '') %}
   {% if game.cover_image %}
     <img class="cover {{ extra }}" src="uploads/covers/{{ game.cover_image }}" alt="Cover of {{ game.game_name }}" loading="lazy">

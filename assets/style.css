@@ -1,5 +1,4 @@
-/* GameVault CSS: dark theme, pixel font, neon highlights, panels and buttons, game grid, covers, rating meter, footer.*/
-
+/* Colours and layout for the whole site */
 :root, [data-bs-theme=dark] {
   --gv-bg: #1a2230;
   --gv-bg-deep: #121821;
@@ -35,7 +34,7 @@ body {
 
 h1 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 700; color: #fff; overflow-wrap: anywhere; }
 
-/* Top bar: logo in the pixel font, thin neon line underneath */
+/* TOP BAR */
 .arcade-nav {
   background: var(--gv-bg-deep); border-bottom: 2px solid;
   border-image: linear-gradient(90deg, var(--gv-pink), var(--gv-blue)) 1;
@@ -47,7 +46,7 @@ h1 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 700; color: #fff; overf
 .player { color: var(--gv-muted) !important; }
 .player strong { color: var(--gv-blue); }
 
-/* Buttons */
+/* BUTTONS */
 .btn { font-weight: 600; }
 .btn-primary { --bs-btn-bg: var(--gv-green-dark); --bs-btn-border-color: var(--gv-green-dark); --bs-btn-color: #fff;
   --bs-btn-hover-bg: var(--gv-green); --bs-btn-hover-border-color: var(--gv-green); --bs-btn-hover-color: #10200a;
@@ -57,7 +56,7 @@ h1 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 700; color: #fff; overf
   --bs-btn-hover-bg: var(--gv-panel-hi); --bs-btn-hover-color: #fff; --bs-btn-hover-border-color: var(--gv-blue); }
 .btn:focus-visible { outline: 2px solid var(--gv-blue); outline-offset: 2px; }
 
-/* Panels and forms */
+/* CARDS, FORMS AND ALERTS */
 .card {
   --bs-card-bg: var(--gv-panel); --bs-card-border-color: var(--gv-line);
   --bs-card-cap-bg: rgba(0, 0, 0, .15); box-shadow: 0 6px 20px rgba(0, 0, 0, .3);
@@ -73,14 +72,14 @@ h1 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 700; color: #fff; overf
 dt { color: var(--gv-muted); font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; padding-top: .15rem; }
 .lead { color: var(--gv-text); font-size: 1.1rem; }
 
-/* Ajax suggestions */
+/* SEARCH SUGGESTIONS BOX */
 .suggest-box { z-index: 1000; max-height: 320px; overflow-y: auto; box-shadow: 0 8px 24px rgba(0, 0, 0, .5); }
 .suggest-box .list-group-item { background: var(--gv-panel); color: var(--gv-text); border-color: var(--gv-line); }
 .suggest-box .list-group-item-action:hover, .suggest-box .list-group-item-action:focus { background: var(--gv-blue-dark); color: #fff; }
 
 .score-line { color: var(--gv-muted); font-size: .9rem; }
 
-/* Game grid */
+/* GAME GRID ON THE HOME PAGE */
 .game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1.25rem; }
 .game-card {
   display: flex; flex-direction: column; height: 100%; text-decoration: none; color: var(--gv-text);
@@ -101,7 +100,7 @@ dt { color: var(--gv-muted); font-weight: 600; font-size: .85rem; text-transform
 .game-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
 .price { font-weight: 700; font-size: .85rem; padding: .15rem .5rem; border-radius: .25rem; background: rgba(143, 206, 58, .15); color: var(--gv-green); }
 
-/* Covers: uploaded picture, or a placeholder with a pixel letter coloured by genre */
+/* COVER IMAGES AND PLACEHOLDERS */
 .cover { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: #000; }
 .cover-big { border-radius: .4rem; box-shadow: 0 8px 24px rgba(0, 0, 0, .45); }
 .cover-thumb { width: 60px; border-radius: .25rem; }
@@ -120,7 +119,7 @@ dt { color: var(--gv-muted); font-weight: 600; font-size: .85rem; text-transform
 .genre-simulation { --c: #6be3a4; }   .genre-sports { --c: #f2c94c; }
 .genre-strategy { --c: #66b8f0; }
 
-/* Rating meter: 10 blocks, green / yellow / red by score */
+/* RATING METER */
 .meter { display: inline-flex; gap: 2px; vertical-align: middle; }
 .meter span { width: 6px; height: 10px; border-radius: 1px; background: #3a4a60; }
 .meter-big span { width: 10px; height: 14px; }
@@ -129,12 +128,12 @@ dt { color: var(--gv-muted); font-weight: 600; font-size: .85rem; text-transform
 .meter-lo .on { background: var(--gv-red); }
 .meter-num { font-weight: 700; font-size: .85rem; margin-left: .35rem; vertical-align: middle; }
 
-/* Footer */
+/* FOOTER */
 .arcade-footer { color: var(--gv-muted); font-size: .8rem; border-top: 1px solid var(--gv-line); padding-top: 1rem; }
 
 @media (prefers-reduced-motion: reduce) {
   .game-card { transition: none; }
 }
 
-/* Bot-trap field: off screen for people, still in the HTML for bots. */
+/* HIDDEN TRAP FIELD FOR BOTS */
 .hp-field { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }

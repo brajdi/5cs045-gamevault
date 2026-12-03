@@ -1,8 +1,9 @@
 <?php
-// Home page: list of games + search on several criteria at the same time.
+// Home page, lists all games with search, filters and sort
 require __DIR__ . '/includes/init.php';
 
-//every filter is validated. Bad values are ignored, never put into SQL.
+/* SEARCH FILTERS */
+// Read the search form values from the URL
 $filters = [
     'q'          => trim((string) filter_input(INPUT_GET, 'q')),
     'genre'      => (string) filter_input(INPUT_GET, 'genre'),
@@ -14,7 +15,7 @@ $filters = [
     'sort'       => (string) filter_input(INPUT_GET, 'sort'),
 ];
 
-// Each criterion adds one, all criteria apply together.
+// Build the WHERE part only from the filters that were filled in
 $where = [];
 $params = [];
 if ($filters['q'] !== '') {
@@ -47,7 +48,7 @@ if (is_float($filters['min_rating'])) {
     $params[] = $filters['min_rating'];
 }
 
-// ORDER BY criteria.
+/* SORTING */
 $sorts = [
     'newest' => 'released_date DESC',
     'oldest' => 'released_date ASC',
@@ -57,6 +58,8 @@ $sorts = [
 ];
 $order = $sorts[$filters['sort']] ?? $sorts['newest'];
 
+/* RUN THE SEARCH */
+// Run the search with a prepared statement
 $sql = 'SELECT game_id, game_name, released_date, rating, genre, platform, price, developer, cover_image FROM videogames'
      . ($where ? ' WHERE ' . implode(' AND ', $where) : '')
      . ' ORDER BY ' . $order;
@@ -64,6 +67,7 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 $games = $stmt->fetchAll();
 
+/* SHOW THE PAGE */
 render('index.html.twig', [
     'games'     => $games,
     'filters'   => $filters,

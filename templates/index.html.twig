@@ -1,9 +1,11 @@
+{# Home page with the search form and game grid #}
 {% extends 'base.html.twig' %}
 {% block title %}All games{% endblock %}
 {% import '_macros.html.twig' as ui %}
 {% block content %}
 <h1 class="mb-3">Browse games</h1>
 
+{# SEARCH FORM #}
 <form method="get" action="index.php" class="card card-body mb-4" role="search">
   <div class="row g-3">
     <div class="col-md-6 position-relative">
@@ -11,6 +13,7 @@
       <input type="search" class="form-control" id="q" name="q" value="{{ filters.q }}"
              autocomplete="off" placeholder="Type 2 letters for suggestions"
              aria-describedby="suggestStatus" aria-controls="suggestions">
+      {# Autocomplete list, filled by app.js #}
       <div id="suggestions" class="list-group position-absolute w-100 shadow suggest-box" hidden></div>
       <div id="suggestStatus" class="visually-hidden" aria-live="polite"></div>
     </div>
@@ -61,6 +64,7 @@
 
 <p class="score-line">{{ games|length }} game(s){{ searching ? ' match your search' }}</p>
 
+{# GAME CARDS #}
 {% if games %}
 <ul class="game-grid list-unstyled">
   {% for game in games %}

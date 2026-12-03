@@ -1,3 +1,4 @@
+{# Details page for one game #}
 {% extends 'base.html.twig' %}
 {% import '_macros.html.twig' as ui %}
 {% block title %}{{ game.game_name }}{% endblock %}
@@ -25,6 +26,7 @@
       </div>
     </div>
   </div>
+  {# Edit and delete buttons only for logged-in members #}
   {% if current_user %}
   <div class="card-footer d-flex gap-2">
     <a class="btn btn-primary" href="edit.php?id={{ game.game_id }}">Edit</a>

@@ -1,32 +1,26 @@
--- GameVault - database for the 5CS045 coursework.
-
--- Author: Brajdi Lik-kola
-
--- USE gamevault;
-
+-- Creates the tables and adds sample games
 DROP TABLE IF EXISTS videogames;
 DROP TABLE IF EXISTS gv_members;
 
--- Same table as the week 3/4 worksheets, plus genre, platform, price and developer.
+/* GAMES TABLE */
 CREATE TABLE videogames (
   game_id          INT UNSIGNED  NOT NULL AUTO_INCREMENT PRIMARY KEY,
   game_name        VARCHAR(120)  NOT NULL,
   game_description TEXT          NOT NULL,
   released_date    DATE          NOT NULL,
-  rating           DECIMAL(3,1)  NOT NULL,           -- 0.0 to 10.0
+  rating           DECIMAL(3,1)  NOT NULL,
   genre            VARCHAR(30)   NOT NULL,
   platform         VARCHAR(30)   NOT NULL,
-  price            DECIMAL(6,2)  NOT NULL,           -- euro
+  price            DECIMAL(6,2)  NOT NULL,
   developer        VARCHAR(80)   NOT NULL,
-  cover_image      VARCHAR(64)   NULL,               -- file name in uploads/covers (random, set by PHP)
-  added_by         INT UNSIGNED  NULL,               -- member who added the game
+  cover_image      VARCHAR(64)   NULL,
+  added_by         INT UNSIGNED  NULL,
   CONSTRAINT chk_rating CHECK (rating BETWEEN 0 AND 10),
   CONSTRAINT chk_price  CHECK (price >= 0),
   INDEX idx_search (genre, platform, released_date)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Member accounts. Not called "users": week 9 shows that attackers guess that name first.
--- Passwords are stored only as password_hash() values (bcrypt), never as plain text.
+/* MEMBERS TABLE */
 CREATE TABLE gv_members (
   member_id     INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   username      VARCHAR(30)  NOT NULL UNIQUE,
@@ -34,9 +28,12 @@ CREATE TABLE gv_members (
   created_at    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+/* FOREIGN KEY */
+-- Link each game to the member who added it
 ALTER TABLE videogames
   ADD CONSTRAINT fk_added_by FOREIGN KEY (added_by) REFERENCES gv_members (member_id) ON DELETE SET NULL;
 
+/* SAMPLE GAMES */
 INSERT INTO videogames (game_name, game_description, released_date, rating, genre, platform, price, developer) VALUES
 ('The Legend of Zelda: Tears of the Kingdom', 'Open-world adventure in the skies and depths of Hyrule. Build machines and solve shrines.', '2023-05-12', 9.6, 'Adventure', 'Switch', 59.99, 'Nintendo EPD'),
 ('Elden Ring', 'Open-world action RPG with hard bosses and a large map to explore.', '2022-02-25', 9.5, 'RPG', 'PC', 49.99, 'FromSoftware'),
@@ -58,3 +55,4 @@ INSERT INTO videogames (game_name, game_description, released_date, rating, genr
 ('Mario Kart 8 Deluxe', 'Kart racing with 48 tracks and local multiplayer.', '2017-04-28', 9.2, 'Racing', 'Switch', 49.99, 'Nintendo EPD'),
 ('Among Us', 'Social deduction game: find the impostor on the spaceship.', '2018-06-15', 8.0, 'Party', 'Mobile', 0.00, 'Innersloth'),
 ('Genshin Impact', 'Free-to-play open-world action RPG with gacha characters.', '2020-09-28', 8.1, 'RPG', 'Mobile', 0.00, 'HoYoverse');
+

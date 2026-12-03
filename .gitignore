@@ -1,3 +1,4 @@
+# Files that stay off GitHub
 config.php
 vendor/*
 !vendor/.htaccess

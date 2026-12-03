@@ -1,4 +1,4 @@
-#  crawlers may read the public pages, not the account and form pages.
+# Tells search engines which pages to skip
 User-agent: *
 Disallow: /ajax/
 Disallow: /add.php
