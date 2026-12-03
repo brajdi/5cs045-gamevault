@@ -1,0 +1,79 @@
+{# Form used to add and edit a game #}
+{% extends 'base.html.twig' %}
+{% set heading = mode == 'add' ? 'Add a game' : 'Edit ' ~ game.game_name %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<h1 class="mb-3">{{ heading }}</h1>
+
+{% if errors %}
+  <div class="alert alert-danger" role="alert">
+    <p class="mb-1">Please correct these fields:</p>
+    <ul class="mb-0">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  </div>
+{% endif %}
+
+{# Multipart so the cover file can be uploaded #}
+<form method="post" enctype="multipart/form-data" class="card card-body" novalidate>
+  <input type="hidden" name="csrf" value="{{ csrf_token }}">
+  <div class="row g-3">
+    <div class="col-md-8">
+      <label for="game_name" class="form-label">Name</label>
+      <input class="form-control" id="game_name" name="game_name" maxlength="120" required value="{{ game.game_name }}">
+    </div>
+    <div class="col-md-4">
+      <label for="developer" class="form-label">Developer</label>
+      <input class="form-control" id="developer" name="developer" maxlength="80" required value="{{ game.developer }}">
+    </div>
+    <div class="col-12">
+      <label for="game_description" class="form-label">Description</label>
+      <textarea class="form-control" id="game_description" name="game_description" rows="4" maxlength="2000" required>{{ game.game_description }}</textarea>
+    </div>
+    <div class="col-6 col-md-3">
+      <label for="genre" class="form-label">Genre</label>
+      <select class="form-select" id="genre" name="genre" required>
+        <option value="">Choose...</option>
+        {% for g in genres %}<option {{ g == game.genre ? 'selected' }}>{{ g }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-6 col-md-3">
+      <label for="platform" class="form-label">Platform</label>
+      <select class="form-select" id="platform" name="platform" required>
+        <option value="">Choose...</option>
+        {% for p in platforms %}<option {{ p == game.platform ? 'selected' }}>{{ p }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-6 col-md-2">
+      <label for="released_date" class="form-label">Released</label>
+      <input type="date" class="form-control" id="released_date" name="released_date" required value="{{ game.released_date }}">
+    </div>
+    <div class="col-6 col-md-2">
+      <label for="rating" class="form-label">Rating (0-10)</label>
+      <input type="number" class="form-control" id="rating" name="rating" min="0" max="10" step="0.1" required value="{{ game.rating }}">
+    </div>
+    <div class="col-6 col-md-2">
+      <label for="price" class="form-label">Price (&euro;)</label>
+      <input type="number" class="form-control" id="price" name="price" min="0" step="0.01" required value="{{ game.price }}">
+    </div>
+    {# Cover upload #}
+    <div class="col-md-8">
+      <label for="cover" class="form-label">Cover image (optional)</label>
+      <input type="file" class="form-control" id="cover" name="cover" accept="image/jpeg,image/png,image/webp"
+             aria-describedby="coverHelp">
+      <div id="coverHelp" class="form-text">JPG, PNG or WebP, 2 MB max.{{ errors ? ' Choose the file again after fixing the errors.' }}</div>
+    </div>
+    {% if game.cover_image is defined and game.cover_image %}
+    <div class="col-md-4 d-flex align-items-end gap-3">
+      <img class="cover cover-thumb" src="uploads/covers/{{ game.cover_image }}" alt="Current cover">
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="remove_cover" name="remove_cover" value="1">
+        <label class="form-check-label" for="remove_cover">Remove the cover</label>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+  <div class="mt-3 d-flex gap-2">
+    <button type="submit" class="btn btn-primary">{{ mode == 'add' ? 'Add game' : 'Save changes' }}</button>
+    <a class="btn btn-outline-secondary" href="{{ mode == 'add' ? 'index.php' : 'game.php?id=' ~ game.game_id }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

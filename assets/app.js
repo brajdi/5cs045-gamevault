@@ -1,4 +1,4 @@
-// Username check
+// Username check and delete confirm
 'use strict';
 
 /* USERNAME CHECK */
@@ -24,3 +24,11 @@ if (usernameBox) {
     }, 300);
   });
 }
+
+/* DELETE CONFIRM */
+// Ask before deleting a game
+document.querySelectorAll('form[data-confirm]').forEach(form => {
+  form.addEventListener('submit', e => {
+    if (!confirm(form.dataset.confirm)) e.preventDefault();
+  });
+});

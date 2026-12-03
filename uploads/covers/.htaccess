@@ -1,0 +1,14 @@
+# No PHP runs here, only our image files can be opened
+Options -Indexes -ExecCGI
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+Require all denied
+# Only allow files named like the ones we save
+<FilesMatch "^[a-f0-9]{32}\.(jpg|png|webp)$">
+    Require all granted
+    <IfModule mod_headers.c>
+        Header set X-Content-Type-Options "nosniff"
+        Header set Content-Security-Policy "default-src 'none'"
+    </IfModule>
+</FilesMatch>
