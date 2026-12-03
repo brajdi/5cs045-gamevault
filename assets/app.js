@@ -210,7 +210,7 @@ const Cart = {
       row.insertCell().textContent = '\u20ac' + subtotal.toFixed(2);
       const remove = document.createElement('button');
       remove.type = 'button';
-      remove.className = 'btn btn-outline-secondary btn-sm';
+      remove.className = 'btn btn-outline-secondary';
       remove.textContent = 'Remove';
       remove.addEventListener('click', () => this.removeItem(item.id));
       row.insertCell().append(remove);

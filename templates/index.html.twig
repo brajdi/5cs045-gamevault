@@ -104,7 +104,10 @@
       <div class="game-card-body">
         <h2 class="game-title">{{ game.game_name }}</h2>
         <p class="game-meta">{{ game.developer }} &middot; {{ game.released_date|date('Y') }}</p>
-        <p class="game-tags"><span class="tag">{{ game.genre }}</span><span class="tag tag-alt">{{ game.platform }}</span></p>
+        <ul class="game-tags list-unstyled" aria-label="Categories">
+          <li class="tag">{{ game.genre }}</li>
+          <li class="tag tag-alt">{{ game.platform }}</li>
+        </ul>
         <div class="game-foot">
           <span>{{ ui.rating(game.rating) }}</span>
           <span class="price">{{ game.price == 0 ? 'FREE' : '€' ~ game.price }}</span>
