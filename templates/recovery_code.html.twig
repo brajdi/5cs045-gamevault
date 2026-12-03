@@ -1,0 +1,14 @@
+{# Shows a new recovery code once #}
+{% extends 'base.html.twig' %}
+{% block title %}Your recovery code{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-7 col-lg-6">
+<h1 class="mb-3">{{ heading }}</h1>
+<div class="card card-body">
+  <p>This is your recovery code. Write it down or save it somewhere safe.
+     It is the only way to reset your password, and it is shown only once.</p>
+  <p class="recovery-code">{{ code }}</p>
+  <a class="btn btn-primary align-self-start" href="index.php">I've saved it</a>
+</div>
+</div></div>
+{% endblock %}

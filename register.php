@@ -27,14 +27,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errors[] = 'That username is taken.';
         }
     }
-    // Save the member with a hashed password, then log them in
+    // Save the member with a hashed password and recovery code, then log them in
     if (!$errors) {
-        $stmt = $pdo->prepare('INSERT INTO gv_members (username, password_hash) VALUES (?, ?)');
-        $stmt->execute([$username, password_hash($password, PASSWORD_DEFAULT)]);
+        $code = new_recovery_code();
+        $stmt = $pdo->prepare('INSERT INTO gv_members (username, password_hash, recovery_hash) VALUES (?, ?, ?)');
+        $stmt->execute([$username, password_hash($password, PASSWORD_DEFAULT),
+                        password_hash(clean_recovery_code($code), PASSWORD_DEFAULT)]);
         session_regenerate_id(true);
         $_SESSION['member_id'] = (int) $pdo->lastInsertId();
         $_SESSION['username'] = $username;
-        redirect('index.php', 'Welcome, ' . $username . '! Your account is ready.');
+        // Show the recovery code once
+        render('recovery_code.html.twig', ['code' => $code, 'heading' => 'Welcome, ' . $username . '!']);
     }
 }
 render('register.html.twig', ['username' => $username, 'errors' => $errors, 'captcha' => new_captcha()]);

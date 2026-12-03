@@ -230,7 +230,7 @@ function delete_cover(?string $name): void
     }
 }
 
-/* PASSWORDS */
+/* PASSWORDS AND RECOVERY CODES */
 // Checks the password rules, gives back a list of problems
 function password_errors(string $password, string $confirm): array
 {
@@ -242,5 +242,17 @@ function password_errors(string $password, string $confirm): array
         $errors[] = 'The two passwords are not the same.';
     }
     return $errors;
+}
+
+// Makes a random recovery code like 3F9A-0C1B-77D2-E4A8
+function new_recovery_code(): string
+{
+    return implode('-', str_split(strtoupper(bin2hex(random_bytes(8))), 4));
+}
+
+// Turns what the user typed into the same form as the saved code
+function clean_recovery_code(string $code): string
+{
+    return preg_replace('/[^A-F0-9]/', '', strtoupper($code));
 }
 

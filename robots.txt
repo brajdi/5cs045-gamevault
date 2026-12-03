@@ -7,3 +7,4 @@ Disallow: /delete.php
 Disallow: /login.php
 Disallow: /logout.php
 Disallow: /register.php
+Disallow: /forgot.php

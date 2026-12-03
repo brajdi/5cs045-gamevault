@@ -1,0 +1,34 @@
+{# Forgot password page #}
+{% extends 'base.html.twig' %}
+{% block title %}Forgot password{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-6 col-lg-5">
+<h1 class="mb-3">Forgot password</h1>
+<p class="text-muted">Use the recovery code you got when you made your account.</p>
+{% if errors %}
+  <div class="alert alert-danger" role="alert"><ul class="mb-0">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>
+{% endif %}
+<form method="post" class="card card-body">
+  <input type="hidden" name="csrf" value="{{ csrf_token }}">
+  <div class="mb-3">
+    <label for="username" class="form-label">Username</label>
+    <input class="form-control" id="username" name="username" required autocomplete="username" value="{{ username }}">
+  </div>
+  <div class="mb-3">
+    <label for="code" class="form-label">Recovery code</label>
+    <input class="form-control" id="code" name="code" required autocomplete="off" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="40">
+  </div>
+  <div class="mb-3">
+    <label for="password" class="form-label">New password</label>
+    <input type="password" class="form-control" id="password" name="password" required minlength="8" autocomplete="new-password">
+    <div class="form-text">At least 8 characters, with letters and numbers.</div>
+  </div>
+  <div class="mb-3">
+    <label for="confirm" class="form-label">New password again</label>
+    <input type="password" class="form-control" id="confirm" name="confirm" required minlength="8" autocomplete="new-password">
+  </div>
+  {{ include('_captcha.html.twig') }}
+  <button type="submit" class="btn btn-primary">Change password</button>
+</form>
+</div></div>
+{% endblock %}

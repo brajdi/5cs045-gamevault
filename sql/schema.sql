@@ -25,6 +25,7 @@ CREATE TABLE gv_members (
   member_id     INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   username      VARCHAR(30)  NOT NULL UNIQUE,
   password_hash VARCHAR(255) NOT NULL,
+  recovery_hash VARCHAR(255) NULL,
   created_at    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

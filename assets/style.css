@@ -126,6 +126,9 @@ dt { color: var(--gv-muted); font-weight: 600; font-size: .85rem; text-transform
 .genre-simulation { --c: #6be3a4; }   .genre-sports { --c: #f2c94c; }
 .genre-strategy { --c: #66b8f0; }
 
+/* RECOVERY CODE */
+.recovery-code { font-family: ui-monospace, monospace; font-size: 1.5rem; font-weight: 700; color: var(--gv-yellow); letter-spacing: .08em; }
+
 /* RATING METER */
 .meter { display: inline-flex; gap: 2px; vertical-align: middle; }
 .meter span { width: 6px; height: 10px; border-radius: 1px; background: #3a4a60; }
