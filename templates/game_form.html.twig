@@ -54,6 +54,12 @@
       <label for="price" class="form-label">Price (&euro;)</label>
       <input type="number" class="form-control" id="price" name="price" min="0" step="0.01" required value="{{ game.price }}">
     </div>
+    <div class="col-md-4">
+      <label for="steam_appid" class="form-label">Steam app ID (optional)</label>
+      <input type="number" class="form-control" id="steam_appid" name="steam_appid" min="1" max="99999999"
+             value="{{ game.steam_appid }}" aria-describedby="steamHelp">
+      <div id="steamHelp" class="form-text">The number in the game's Steam store link, e.g. 1145360.</div>
+    </div>
     <div class="col-md-8">
       <label for="trailer_id" class="form-label">YouTube trailer (optional)</label>
       <input class="form-control" id="trailer_id" name="trailer_id" maxlength="200"

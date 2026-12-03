@@ -153,6 +153,7 @@ function read_game_form(): array
         'platform'         => $text('platform'),
         'price'            => $text('price'),
         'developer'        => $text('developer'),
+        'steam_appid'      => $text('steam_appid'),
         'trailer_id'       => $text('trailer_id'),
     ];
     $errors = [];
@@ -181,6 +182,11 @@ function read_game_form(): array
     }
     if (!in_array($game['platform'], PLATFORMS, true)) {
         $errors[] = 'Choose a platform from the list.';
+    }
+    if ($game['steam_appid'] === '') {
+        $game['steam_appid'] = null;
+    } elseif (filter_var($game['steam_appid'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 99999999]]) === false) {
+        $errors[] = 'Steam app ID must be a whole number.';
     }
     if ($game['trailer_id'] === '') {
         $game['trailer_id'] = null;

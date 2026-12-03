@@ -37,12 +37,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt = $pdo->prepare(
             'UPDATE videogames
              SET game_name = ?, game_description = ?, released_date = ?, rating = ?,
-                 genre = ?, platform = ?, price = ?, developer = ?, cover_image = ?, trailer_id = ?
+                 genre = ?, platform = ?, price = ?, developer = ?, cover_image = ?, steam_appid = ?, trailer_id = ?
              WHERE game_id = ?'
         );
         $stmt->execute([$changed['game_name'], $changed['game_description'], $changed['released_date'],
                         $changed['rating'], $changed['genre'], $changed['platform'], $changed['price'],
-                        $changed['developer'], $cover, $changed['trailer_id'], $id]);
+                        $changed['developer'], $cover, $changed['steam_appid'], $changed['trailer_id'], $id]);
         // Delete the old cover file if it changed
         if ($cover !== $oldCover) {
             delete_cover($oldCover);

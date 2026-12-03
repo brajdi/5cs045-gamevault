@@ -146,6 +146,11 @@ dt { color: var(--gv-muted); font-weight: 600; font-size: .85rem; text-transform
   background: rgba(0, 0, 0, .7); color: #fff; font-weight: 700; font-size: 1.2rem; }
 .banner-caption small { color: var(--gv-blue); font-weight: 600; font-size: .85rem; margin-left: .5rem; }
 
+/* LIVE STEAM PANEL */
+.steam-panel { background: var(--gv-bg-deep); border: 1px solid var(--gv-line); padding: .6rem .85rem; }
+.steam-price { color: var(--gv-green); font-weight: 700; }
+.steam-sale { background: var(--gv-green-dark); color: #fff; font-weight: 700; font-size: .8rem; padding: .1rem .35rem; }
+
 /* RATING METER */
 .meter { display: inline-flex; gap: 2px; vertical-align: middle; }
 .meter span { width: 6px; height: 10px; border-radius: 1px; background: #3a4a60; }

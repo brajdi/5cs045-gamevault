@@ -1,4 +1,4 @@
-// Live search, username check, trailers and delete confirm
+// Live search, username check, trailers, Steam panel and delete confirm
 // The slideshow part is reused from my Bean Boutique school project
 'use strict';
 
@@ -117,6 +117,38 @@ document.querySelectorAll('.trailer-play').forEach(button => {
     clearInterval(bannerTimer);
   });
 });
+
+/* STEAM PANEL */
+// Live Steam price and Metascore on the game page
+const steamPanel = document.getElementById('steamPanel');
+if (steamPanel) {
+  fetch('ajax/steam.php?id=' + encodeURIComponent(steamPanel.dataset.game))
+    .then(response => response.json())
+    .then(info => {
+      if (!info || !String(info.url).startsWith('https://store.steampowered.com/app/')) return;
+      const label = document.createElement('strong');
+      label.textContent = 'On Steam: ';
+      const price = document.createElement('span');
+      price.className = 'steam-price';
+      price.textContent = info.price;
+      steamPanel.append(label, price);
+      if (info.discount > 0) {
+        const sale = document.createElement('span');
+        sale.className = 'steam-sale';
+        sale.textContent = '-' + info.discount + '%';
+        steamPanel.append(' ', sale);
+      }
+      if (info.score) steamPanel.append(' · Metascore ' + info.score);
+      const link = document.createElement('a');
+      link.href = info.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'View on Steam';
+      steamPanel.append(' · ', link);
+      steamPanel.hidden = false;
+    })
+    .catch(() => {});
+}
 
 /* DELETE CONFIRM */
 // Ask before deleting a game
