@@ -230,3 +230,17 @@ function delete_cover(?string $name): void
     }
 }
 
+/* PASSWORDS */
+// Checks the password rules, gives back a list of problems
+function password_errors(string $password, string $confirm): array
+{
+    $errors = [];
+    if (strlen($password) < 8 || !preg_match('/[A-Za-z]/', $password) || !preg_match('/\d/', $password)) {
+        $errors[] = 'Password: at least 8 characters, with letters and numbers.';
+    }
+    if ($password !== $confirm) {
+        $errors[] = 'The two passwords are not the same.';
+    }
+    return $errors;
+}
+

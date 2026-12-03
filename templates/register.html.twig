@@ -1,0 +1,32 @@
+{# Create account page #}
+{% extends 'base.html.twig' %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-6 col-lg-5">
+<h1 class="mb-3">Create an account</h1>
+{% if errors %}
+  <div class="alert alert-danger" role="alert"><ul class="mb-0">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>
+{% endif %}
+<form method="post" class="card card-body">
+  <input type="hidden" name="csrf" value="{{ csrf_token }}">
+  <div class="mb-3">
+    <label for="username" class="form-label">Username</label>
+    <input class="form-control" id="username" name="username" required maxlength="30" autocomplete="username"
+           value="{{ username }}" aria-describedby="usernameHelp">
+    {# Filled in live by app.js #}
+    <div id="usernameHelp" class="form-text" aria-live="polite">3 to 30 letters, numbers or _.</div>
+  </div>
+  <div class="mb-3">
+    <label for="password" class="form-label">Password</label>
+    <input type="password" class="form-control" id="password" name="password" required minlength="8" autocomplete="new-password">
+    <div class="form-text">At least 8 characters, with letters and numbers.</div>
+  </div>
+  <div class="mb-3">
+    <label for="confirm" class="form-label">Password again</label>
+    <input type="password" class="form-control" id="confirm" name="confirm" required minlength="8" autocomplete="new-password">
+  </div>
+  {{ include('_captcha.html.twig') }}
+  <button type="submit" class="btn btn-primary">Create account</button>
+</form>
+</div></div>
+{% endblock %}
