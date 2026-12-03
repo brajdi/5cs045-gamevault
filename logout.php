@@ -8,5 +8,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $_SESSION = [];
     session_destroy();
     session_start();
+    redirect('index.php', 'You are logged out.');
 }
-redirect('index.php', 'You are logged out.');
+redirect('index.php');

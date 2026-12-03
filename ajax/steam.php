@@ -1,6 +1,8 @@
 <?php
 // Live Steam price and Metascore for one game, saved for 6 hours
 require __DIR__ . '/../includes/init.php';
+// Free the session so other pages don't wait while Steam answers
+session_write_close();
 header('Content-Type: application/json; charset=utf-8');
 
 $stmt = $pdo->prepare('SELECT steam_appid FROM videogames WHERE game_id = ?');

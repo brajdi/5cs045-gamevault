@@ -37,6 +37,15 @@ $twig = new \Twig\Environment(
     ['autoescape' => 'html', 'cache' => false]
 );
 
+/* ERROR PAGE */
+// Any error we didn't expect goes to the log and shows a friendly page instead of a blank one
+set_exception_handler(function (Throwable $e) use ($twig): void {
+    error_log('Unexpected error: ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
+    http_response_code(500);
+    echo $twig->render('error.html.twig', ['title' => 'Something went wrong',
+        'message' => 'Something went wrong on our side. Please try again later.']);
+});
+
 /* DATABASE */
 // Connect to the database, show a friendly page if it fails
 try {
