@@ -253,6 +253,44 @@ if (cartPopup) {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') Cart.hidePopup(); });
 }
 
+/* CHECKOUT */
+// Show the cart and send only game ids and quantities
+const checkoutSummary = document.getElementById('checkoutSummary');
+if (checkoutSummary) {
+  const items = Cart.getItems();
+  document.getElementById('checkoutItems').value = JSON.stringify(items.map(i => ({ id: i.id, qty: i.qty })));
+  document.getElementById('checkoutCount').textContent = items.reduce((sum, i) => sum + i.qty, 0);
+  document.getElementById('placeOrder').disabled = items.length === 0;
+  if (items.length > 0) {
+    let total = 0;
+    checkoutSummary.replaceChildren(...items.map(item => {
+      total += item.price * item.qty;
+      const li = document.createElement('li');
+      li.className = 'list-group-item d-flex justify-content-between';
+      const name = document.createElement('span');
+      name.textContent = item.name + ' \u00d7 ' + item.qty;
+      const price = document.createElement('span');
+      price.textContent = '\u20ac' + (item.price * item.qty).toFixed(2);
+      li.append(name, price);
+      return li;
+    }));
+    const totalRow = document.createElement('li');
+    totalRow.className = 'list-group-item d-flex justify-content-between fw-bold';
+    const label = document.createElement('span');
+    label.textContent = 'Total';
+    const amount = document.createElement('span');
+    amount.textContent = '\u20ac' + total.toFixed(2);
+    totalRow.append(label, amount);
+    checkoutSummary.append(totalRow);
+  }
+}
+
+// Order placed: empty the cart
+if (document.getElementById('orderPlaced')) {
+  localStorage.removeItem('gvCart');
+  Cart.updateCount();
+}
+
 /* DELETE CONFIRM */
 // Ask before deleting a game
 document.querySelectorAll('form[data-confirm]').forEach(form => {

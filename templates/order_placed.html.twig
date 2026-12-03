@@ -1,0 +1,23 @@
+{# Order confirmation, app.js empties the cart when this page opens #}
+{% extends 'base.html.twig' %}
+{% block title %}Order placed{% endblock %}
+{% block content %}
+<div id="orderPlaced" class="row justify-content-center"><div class="col-md-8 col-lg-6">
+<h1 class="mb-3">Order placed</h1>
+<div class="card card-body">
+  <p>Thanks, {{ billing.first_name }}! Your order number is <strong class="order-number">{{ order_number }}</strong>.</p>
+  <ul class="list-group mb-3">
+    {% for line in lines %}
+    <li class="list-group-item d-flex justify-content-between">
+      <span>{{ line.name }} &times; {{ line.qty }}</span><span>&euro;{{ line.subtotal|number_format(2) }}</span>
+    </li>
+    {% endfor %}
+    <li class="list-group-item d-flex justify-content-between">
+      <strong>Total</strong><strong class="cart-total-amount">&euro;{{ total|number_format(2) }}</strong>
+    </li>
+  </ul>
+  <p class="text-muted mb-3">This is a demo shop, so nothing was charged, no email was sent and nothing was saved.</p>
+  <a class="btn btn-primary align-self-start" href="index.php">Back to all games</a>
+</div>
+</div></div>
+{% endblock %}

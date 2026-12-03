@@ -157,6 +157,11 @@ dt { color: var(--gv-muted); font-weight: 600; font-size: .85rem; text-transform
 .cart-popup-box { position: relative; width: min(24rem, 92vw); }
 .cart-popup-close { position: absolute; top: .75rem; right: .75rem; }
 
+/* CHECKOUT */
+.checkout-summary .list-group-item, .card .list-group-item { background: var(--gv-bg-deep); color: var(--gv-text); border-color: var(--gv-line); }
+.order-number { color: var(--gv-yellow); font-family: ui-monospace, monospace; }
+.cart-total-amount { color: var(--gv-green); }
+
 /* LIVE STEAM PANEL */
 .steam-panel { background: var(--gv-bg-deep); border: 1px solid var(--gv-line); padding: .6rem .85rem; }
 .steam-price { color: var(--gv-green); font-weight: 700; }

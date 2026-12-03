@@ -1,0 +1,73 @@
+{# Pretend checkout, layout based on Bootstrap's Checkout example #}
+{% extends 'base.html.twig' %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h1 class="mb-3">Checkout</h1>
+{% if errors %}
+  <div class="alert alert-danger" role="alert"><ul class="mb-0">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>
+{% endif %}
+<div class="row g-4">
+  {# Order summary, filled in from the cart by app.js #}
+  <div class="col-md-5 col-lg-4 order-md-last">
+    <h2 class="h5 d-flex justify-content-between align-items-center mb-3">
+      <span>Your cart</span><span id="checkoutCount" class="cart-count">0</span>
+    </h2>
+    <ul id="checkoutSummary" class="list-group mb-3 checkout-summary">
+      <li class="list-group-item text-muted">Your cart is empty.</li>
+    </ul>
+    <a href="cart.php">Back to cart</a>
+  </div>
+
+  {# Billing details #}
+  <div class="col-md-7 col-lg-8">
+    <form method="post" class="card card-body" id="checkoutForm">
+      <input type="hidden" name="csrf" value="{{ csrf_token }}">
+      <input type="hidden" name="items" id="checkoutItems" value="">
+      <h2 class="h5 mb-3">Billing address</h2>
+      <div class="row g-3">
+        <div class="col-sm-6">
+          <label for="first_name" class="form-label">First name</label>
+          <input class="form-control" id="first_name" name="first_name" maxlength="50" required autocomplete="given-name" value="{{ billing.first_name }}">
+        </div>
+        <div class="col-sm-6">
+          <label for="last_name" class="form-label">Last name</label>
+          <input class="form-control" id="last_name" name="last_name" maxlength="50" required autocomplete="family-name" value="{{ billing.last_name }}">
+        </div>
+        <div class="col-12">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" class="form-control" id="email" name="email" maxlength="120" required autocomplete="email" placeholder="you@example.com" value="{{ billing.email }}">
+        </div>
+        <div class="col-12">
+          <label for="address" class="form-label">Address</label>
+          <input class="form-control" id="address" name="address" maxlength="120" required autocomplete="address-line1" value="{{ billing.address }}">
+        </div>
+        <div class="col-12">
+          <label for="address2" class="form-label">Address 2 <span class="text-muted">optional</span></label>
+          <input class="form-control" id="address2" name="address2" maxlength="120" autocomplete="address-line2" value="{{ billing.address2 }}">
+        </div>
+        <div class="col-md-7">
+          <label for="country" class="form-label">Country</label>
+          <select class="form-select" id="country" name="country" required autocomplete="country-name">
+            <option value="">Choose...</option>
+            {% for c in countries %}<option {{ c == billing.country ? 'selected' }}>{{ c }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-md-5">
+          <label for="postcode" class="form-label">Postcode</label>
+          <input class="form-control" id="postcode" name="postcode" maxlength="12" required autocomplete="postal-code" value="{{ billing.postcode }}">
+        </div>
+      </div>
+
+      <hr class="my-4">
+      {# No card fields on purpose, this is a demo shop #}
+      <h2 class="h5 mb-3">Payment</h2>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" id="demoPay" name="payment" checked disabled>
+        <label class="form-check-label" for="demoPay">Demo payment, nothing is charged</label>
+      </div>
+      <hr class="my-4">
+      <button class="btn btn-primary btn-lg w-100" type="submit" id="placeOrder">Place order</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
