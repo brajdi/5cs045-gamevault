@@ -7,57 +7,77 @@
 
 {# SEARCH FORM #}
 <form method="get" action="index.php" class="card card-body mb-4" role="search">
-  <div class="row g-3">
-    <div class="col-md-6 position-relative">
-      <label for="q" class="form-label">Name or developer</label>
-      <input type="search" class="form-control" id="q" name="q" value="{{ filters.q }}"
+  {% set active = [filters.genre, filters.platform, filters.year_from, filters.year_to, filters.max_price, filters.min_rating]
+       |filter(v => v is not null and v is not same as(false) and v != '')|length %}
+  <label for="q" class="form-label">Name or developer</label>
+  <div class="d-flex gap-2 search-bar">
+    {# Filters dropdown #}
+    <div class="dropdown">
+      <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown"
+              data-bs-auto-close="outside" aria-expanded="false">
+        Filters{{ active ? ' (' ~ active ~ ')' }}
+      </button>
+      <div class="dropdown-menu p-3 filter-menu">
+        <div class="row g-3">
+          <div class="col-6">
+            <label for="genre" class="form-label">Genre</label>
+            <select class="form-select" id="genre" name="genre">
+              <option value="">Any genre</option>
+              {% for g in genres %}<option {{ g == filters.genre ? 'selected' }}>{{ g }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="col-6">
+            <label for="platform" class="form-label">Platform</label>
+            <select class="form-select" id="platform" name="platform">
+              <option value="">Any platform</option>
+              {% for p in platforms %}<option {{ p == filters.platform ? 'selected' }}>{{ p }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="col-6">
+            <label for="year_from" class="form-label">Year from</label>
+            <input type="number" class="form-control" id="year_from" name="year_from" min="1970" max="2100" value="{{ filters.year_from }}">
+          </div>
+          <div class="col-6">
+            <label for="year_to" class="form-label">Year to</label>
+            <input type="number" class="form-control" id="year_to" name="year_to" min="1970" max="2100" value="{{ filters.year_to }}">
+          </div>
+          <div class="col-6">
+            <label for="max_price" class="form-label">Max price (&euro;)</label>
+            <input type="number" class="form-control" id="max_price" name="max_price" min="0" step="0.01" value="{{ filters.max_price }}">
+          </div>
+          <div class="col-6">
+            <label for="min_rating" class="form-label">Min rating</label>
+            <input type="number" class="form-control" id="min_rating" name="min_rating" min="0" max="10" step="0.1" value="{{ filters.min_rating }}">
+          </div>
+          <div class="col-6">
+            <label for="sort" class="form-label">Sort by</label>
+            <select class="form-select" id="sort" name="sort">
+              {% for value, label in {newest: 'Newest', oldest: 'Oldest', rating: 'Best rating', price: 'Lowest price', name: 'Name'} %}
+                <option value="{{ value }}" {{ value == filters.sort ? 'selected' }}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-6 d-flex align-items-end gap-2">
+            <button type="submit" class="btn btn-primary">Apply</button>
+            <a href="index.php" class="btn btn-outline-secondary">Clear</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex-grow-1 position-relative">
+      <div class="input-group">
+        <input type="search" class="form-control" id="q" name="q" value="{{ filters.q }}"
              autocomplete="off" placeholder="Type 2 letters for suggestions"
              aria-describedby="suggestStatus" aria-controls="suggestions">
+        <button type="submit" class="btn btn-primary search-btn" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398l3.85 3.85a1 1 0 0 0 1.415-1.414zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+          </svg>
+        </button>
+      </div>
       {# Autocomplete list, filled by app.js #}
       <div id="suggestions" class="list-group position-absolute w-100 shadow suggest-box" hidden></div>
       <div id="suggestStatus" class="visually-hidden" aria-live="polite"></div>
-    </div>
-    <div class="col-6 col-md-3">
-      <label for="genre" class="form-label">Genre</label>
-      <select class="form-select" id="genre" name="genre">
-        <option value="">Any genre</option>
-        {% for g in genres %}<option {{ g == filters.genre ? 'selected' }}>{{ g }}</option>{% endfor %}
-      </select>
-    </div>
-    <div class="col-6 col-md-3">
-      <label for="platform" class="form-label">Platform</label>
-      <select class="form-select" id="platform" name="platform">
-        <option value="">Any platform</option>
-        {% for p in platforms %}<option {{ p == filters.platform ? 'selected' }}>{{ p }}</option>{% endfor %}
-      </select>
-    </div>
-    <div class="col-6 col-md-4 col-lg-2">
-      <label for="year_from" class="form-label">Year from</label>
-      <input type="number" class="form-control" id="year_from" name="year_from" min="1970" max="2100" value="{{ filters.year_from }}">
-    </div>
-    <div class="col-6 col-md-4 col-lg-2">
-      <label for="year_to" class="form-label">Year to</label>
-      <input type="number" class="form-control" id="year_to" name="year_to" min="1970" max="2100" value="{{ filters.year_to }}">
-    </div>
-    <div class="col-6 col-md-4 col-lg-2">
-      <label for="max_price" class="form-label">Max price (&euro;)</label>
-      <input type="number" class="form-control" id="max_price" name="max_price" min="0" step="0.01" value="{{ filters.max_price }}">
-    </div>
-    <div class="col-6 col-md-4 col-lg-2">
-      <label for="min_rating" class="form-label">Min rating</label>
-      <input type="number" class="form-control" id="min_rating" name="min_rating" min="0" max="10" step="0.1" value="{{ filters.min_rating }}">
-    </div>
-    <div class="col-6 col-md-4 col-lg-2">
-      <label for="sort" class="form-label">Sort by</label>
-      <select class="form-select" id="sort" name="sort">
-        {% for value, label in {newest: 'Newest', oldest: 'Oldest', rating: 'Best rating', price: 'Lowest price', name: 'Name'} %}
-          <option value="{{ value }}" {{ value == filters.sort ? 'selected' }}>{{ label }}</option>
-        {% endfor %}
-      </select>
-    </div>
-    <div class="col-6 col-md-4 col-lg-2 d-flex flex-wrap align-items-end gap-2">
-      <button type="submit" class="btn btn-primary">Search</button>
-      <a href="index.php" class="btn btn-outline-secondary">Clear</a>
     </div>
   </div>
 </form>

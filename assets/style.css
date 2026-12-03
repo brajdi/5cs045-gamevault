@@ -72,6 +72,13 @@ h1 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 700; color: #fff; overf
 dt { color: var(--gv-muted); font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; padding-top: .15rem; }
 .lead { color: var(--gv-text); font-size: 1.1rem; }
 
+/* SEARCH BAR */
+.search-bar .input-group > .form-control { border-top-left-radius: .5rem; border-bottom-left-radius: .5rem; }
+.search-bar .search-btn { border-top-right-radius: .5rem; border-bottom-right-radius: .5rem; display: flex; align-items: center; }
+
+/* FILTERS DROPDOWN */
+.filter-menu { width: min(24rem, 92vw); --bs-dropdown-bg: var(--gv-panel); --bs-dropdown-border-color: var(--gv-line); }
+
 /* SEARCH SUGGESTIONS BOX */
 .suggest-box { z-index: 1000; max-height: 320px; overflow-y: auto; box-shadow: 0 8px 24px rgba(0, 0, 0, .5); }
 .suggest-box .list-group-item { background: var(--gv-panel); color: var(--gv-text); border-color: var(--gv-line); }
