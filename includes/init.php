@@ -14,7 +14,8 @@ ini_set('display_errors', $config['debug'] ? '1' : '0');
 /* SECURITY HEADERS */
 header_remove('X-Powered-By');
 header("Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; "
-    . "style-src 'self' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; "
+    . "style-src 'self' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://i.ytimg.com; connect-src 'self'; "
+    . "frame-src https://www.youtube-nocookie.com; "
     . "form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'");
 header('X-Frame-Options: DENY');
 header('X-Content-Type-Options: nosniff');
@@ -152,6 +153,7 @@ function read_game_form(): array
         'platform'         => $text('platform'),
         'price'            => $text('price'),
         'developer'        => $text('developer'),
+        'trailer_id'       => $text('trailer_id'),
     ];
     $errors = [];
 
@@ -179,6 +181,13 @@ function read_game_form(): array
     }
     if (!in_array($game['platform'], PLATFORMS, true)) {
         $errors[] = 'Choose a platform from the list.';
+    }
+    if ($game['trailer_id'] === '') {
+        $game['trailer_id'] = null;
+    } elseif (($id = youtube_id($game['trailer_id'])) === null) {
+        $errors[] = 'Trailer must be a YouTube link or video ID.';
+    } else {
+        $game['trailer_id'] = $id;
     }
     return [$game, $errors];
 }
@@ -256,3 +265,13 @@ function clean_recovery_code(string $code): string
     return preg_replace('/[^A-F0-9]/', '', strtoupper($code));
 }
 
+/* YOUTUBE TRAILERS */
+// Gets the 11 character video ID from a YouTube link, or null if it isn't one
+function youtube_id(string $text): ?string
+{
+    if (preg_match('~^[A-Za-z0-9_-]{11}$~', $text)) {
+        return $text;
+    }
+    $pattern = '~^https?://(?:www\.|m\.)?(?:youtube\.com/(?:watch\?(?:[^#]*&)?v=|embed/|shorts/)|youtu\.be/)([A-Za-z0-9_-]{11})(?:[?&#].*)?$~';
+    return preg_match($pattern, $text, $m) ? $m[1] : null;
+}

@@ -14,6 +14,7 @@ CREATE TABLE videogames (
   price            DECIMAL(6,2)  NOT NULL,
   developer        VARCHAR(80)   NOT NULL,
   cover_image      VARCHAR(64)   NULL,
+  trailer_id       CHAR(11)      NULL,
   added_by         INT UNSIGNED  NULL,
   CONSTRAINT chk_rating CHECK (rating BETWEEN 0 AND 10),
   CONSTRAINT chk_price  CHECK (price >= 0),
@@ -75,3 +76,23 @@ UPDATE videogames SET cover_image = 'seed-tetris-effect.jpg' WHERE game_name = '
 UPDATE videogames SET cover_image = 'seed-portal-2.jpg' WHERE game_name = 'Portal 2';
 UPDATE videogames SET cover_image = 'seed-among-us.jpg' WHERE game_name = 'Among Us';
 
+/* TRAILERS */
+-- Official YouTube trailers
+UPDATE videogames SET trailer_id = 'uHGShqcAHlQ' WHERE game_name = 'The Legend of Zelda: Tears of the Kingdom' AND platform = 'Switch';
+UPDATE videogames SET trailer_id = 'K_03kFqWfqs' WHERE game_name = 'Elden Ring' AND platform = 'PC';
+UPDATE videogames SET trailer_id = 'XuCfkgaaa08' WHERE game_name = 'Baldur''s Gate 3' AND platform = 'PC';
+UPDATE videogames SET trailer_id = '_wW4Fdh6zFM' WHERE game_name = 'Baldur''s Gate 3' AND platform = 'PS5';
+UPDATE videogames SET trailer_id = 'g1wr0DfV73E' WHERE game_name = 'God of War Ragnarok' AND platform = 'PS5';
+UPDATE videogames SET trailer_id = '9fVYKsEmuRo' WHERE game_name = 'Marvel''s Spider-Man 2' AND platform = 'PS5';
+UPDATE videogames SET trailer_id = 'Rv7xLt5yNsM' WHERE game_name = 'Forza Horizon 5' AND platform = 'Xbox';
+UPDATE videogames SET trailer_id = 'PyMlV5_HRWk' WHERE game_name = 'Halo Infinite' AND platform = 'Xbox';
+UPDATE videogames SET trailer_id = 'pYqyVpCV-3c' WHERE game_name = 'Starfield' AND platform = 'Xbox';
+UPDATE videogames SET trailer_id = 'Bz8l935Bv0Y' WHERE game_name = 'Hades' AND platform = 'Switch';
+UPDATE videogames SET trailer_id = 'ot7uXNQskhs' WHERE game_name = 'Stardew Valley' AND platform = 'PC';
+UPDATE videogames SET trailer_id = '5KdE0p2joJw' WHERE game_name = 'Civilization VI' AND platform = 'PC';
+UPDATE videogames SET trailer_id = 'Id2EaldBaWw' WHERE game_name = 'Resident Evil 4' AND platform = 'PS5';
+UPDATE videogames SET trailer_id = 'MEWgOlTIW4Y' WHERE game_name = 'Alan Wake 2' AND platform = 'PC';
+UPDATE videogames SET trailer_id = 'N91EB85mq4E' WHERE game_name = 'EA Sports FC 24' AND platform = 'PS5';
+UPDATE videogames SET trailer_id = 'CCBpwyS0E1o' WHERE game_name = 'Tetris Effect: Connected' AND platform = 'Xbox';
+UPDATE videogames SET trailer_id = 'A88YiZdXugA' WHERE game_name = 'Portal 2' AND platform = 'PC';
+UPDATE videogames SET trailer_id = '0YKjFoGxbec' WHERE game_name = 'Among Us' AND platform = 'Mobile';

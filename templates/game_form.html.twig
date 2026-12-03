@@ -54,6 +54,12 @@
       <label for="price" class="form-label">Price (&euro;)</label>
       <input type="number" class="form-control" id="price" name="price" min="0" step="0.01" required value="{{ game.price }}">
     </div>
+    <div class="col-md-8">
+      <label for="trailer_id" class="form-label">YouTube trailer (optional)</label>
+      <input class="form-control" id="trailer_id" name="trailer_id" maxlength="200"
+             value="{{ game.trailer_id }}" aria-describedby="trailerHelp">
+      <div id="trailerHelp" class="form-text">Paste the YouTube link, e.g. https://www.youtube.com/watch?v=Bz8l935Bv0Y</div>
+    </div>
     {# Cover upload #}
     <div class="col-md-8">
       <label for="cover" class="form-label">Cover image (optional)</label>

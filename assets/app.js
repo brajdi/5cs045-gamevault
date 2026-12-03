@@ -1,4 +1,5 @@
-// Live search, username check and delete confirm
+// Live search, username check, trailers and delete confirm
+// The slideshow part is reused from my Bean Boutique school project
 'use strict';
 
 /* LIVE SEARCH */
@@ -81,6 +82,41 @@ if (usernameBox) {
     }, 300);
   });
 }
+
+/* TRAILER BANNER SLIDESHOW */
+// Reused from my Bean Boutique school project
+const slides = document.querySelectorAll('.banner-slide');
+let bannerTimer = null;
+if (slides.length > 0) {
+  let current = 0;
+  slides[0].classList.add('active');
+  if (slides.length > 1) {
+    bannerTimer = setInterval(() => {
+      slides[current].classList.remove('active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('active');
+    }, 5000);
+  }
+}
+
+/* TRAILERS */
+// Click a trailer to play it on the page
+document.querySelectorAll('.trailer-play').forEach(button => {
+  button.addEventListener('click', () => {
+    const id = button.dataset.trailer;
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+    const player = document.createElement('iframe');
+    player.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+    player.title = button.getAttribute('aria-label');
+    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.allowFullscreen = true;
+    // YouTube needs to know which site the player is on, so send the site address only
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.className = 'trailer-frame';
+    button.replaceWith(player);
+    clearInterval(bannerTimer);
+  });
+});
 
 /* DELETE CONFIRM */
 // Ask before deleting a game

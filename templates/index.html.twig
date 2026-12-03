@@ -3,6 +3,16 @@
 {% block title %}All games{% endblock %}
 {% import '_macros.html.twig' as ui %}
 {% block content %}
+{% if featured %}
+{# TRAILER BANNER #}
+{# Changes every 5 seconds #}
+<section class="banner" aria-label="Featured trailers">
+  {% for game in featured %}
+  <div class="banner-slide">{{ ui.trailer(game, true) }}</div>
+  {% endfor %}
+</section>
+{% endif %}
+
 <h1 class="mb-3">Browse games</h1>
 
 {# SEARCH FORM #}

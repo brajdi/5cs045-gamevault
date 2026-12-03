@@ -25,6 +25,11 @@
         </dl>
       </div>
     </div>
+    {% if game.trailer_id %}
+    {# Trailer, plays on the page when clicked #}
+    <h2 class="h5 mt-4">Trailer</h2>
+    <div class="trailer-box">{{ ui.trailer(game) }}</div>
+    {% endif %}
   </div>
   {# Edit and delete buttons only for logged-in members #}
   {% if current_user %}

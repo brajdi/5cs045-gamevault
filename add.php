@@ -5,7 +5,7 @@ $memberId = require_login();
 
 // Empty form to start with
 $game = ['game_name' => '', 'game_description' => '', 'released_date' => '', 'rating' => '',
-         'genre' => '', 'platform' => '', 'price' => '', 'developer' => ''];
+         'genre' => '', 'platform' => '', 'price' => '', 'developer' => '', 'trailer_id' => ''];
 $errors = [];
 
 /* SAVE THE NEW GAME */
@@ -21,11 +21,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Save the cover and insert the game
         $cover = $coverType ? save_cover($coverType) : null;
         $stmt = $pdo->prepare(
-            'INSERT INTO videogames (game_name, game_description, released_date, rating, genre, platform, price, developer, cover_image, added_by)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+            'INSERT INTO videogames (game_name, game_description, released_date, rating, genre, platform, price, developer, cover_image, trailer_id, added_by)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
         );
         $stmt->execute([$game['game_name'], $game['game_description'], $game['released_date'], $game['rating'],
-                        $game['genre'], $game['platform'], $game['price'], $game['developer'], $cover, $memberId]);
+                        $game['genre'], $game['platform'], $game['price'], $game['developer'], $cover, $game['trailer_id'], $memberId]);
         redirect('game.php?id=' . $pdo->lastInsertId(), 'Game added.');
     }
 }

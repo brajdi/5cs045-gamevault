@@ -10,6 +10,16 @@
   <span class="meter-num">{{ value }}</span>
 {% endmacro %}
 
+{# TRAILER #}
+{# Trailer thumbnail that turns into the YouTube player when clicked #}
+{% macro trailer(game, caption = false) %}
+  <button type="button" class="trailer-play" data-trailer="{{ game.trailer_id }}" aria-label="Play trailer: {{ game.game_name }}">
+    <img src="https://i.ytimg.com/vi/{{ game.trailer_id }}/hqdefault.jpg" alt="" loading="lazy">
+    <span class="play-icon" aria-hidden="true">&#9654;&#xFE0E;</span>
+    {% if caption %}<span class="banner-caption">{{ game.game_name }} <small>Watch trailer</small></span>{% endif %}
+  </button>
+{% endmacro %}
+
 {# COVER #}
 {# Cover image, or a coloured letter if there is none. Covers starting with seed- come with the site #}
 {% macro cover(game, extra = '') %}

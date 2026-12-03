@@ -67,8 +67,20 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 $games = $stmt->fetchAll();
 
+/* TRAILER BANNER */
+// Top 5 rated games with a trailer for the banner, each name once, only when not searching
+$featured = [];
+if (!$where) {
+    $rows = $pdo->query('SELECT game_id, game_name, trailer_id FROM videogames WHERE trailer_id IS NOT NULL ORDER BY rating DESC, game_name LIMIT 20');
+    foreach ($rows as $row) {
+        $featured[$row['game_name']] ??= $row;
+    }
+    $featured = array_slice(array_values($featured), 0, 5);
+}
+
 /* SHOW THE PAGE */
 render('index.html.twig', [
+    'featured'  => $featured,
     'games'     => $games,
     'filters'   => $filters,
     'searching' => $where !== [],
